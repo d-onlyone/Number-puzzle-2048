@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="classic">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>2048 — Number Puzzle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <main class="app-shell">
+        <header class="top-bar">
+            <div class="brand">
+                <div class="logo-badge">
+                    <h1>2048</h1>
+                </div>
+                <p class="subtitle">Gabungkan angka &amp; capai <strong>2048</strong>!</p>
+            </div>
+
+            <div class="score-group">
+                <div class="score-card" aria-live="polite">
+                    <span class="score-label">SCORE</span>
+                    <strong id="score" class="score-value">0</strong>
+                    <div id="score-float-container" class="score-float-container" aria-hidden="true"></div>
+                </div>
+
+                <div class="score-card best">
+                    <span class="score-label">BEST</span>
+                    <strong id="best-score" class="score-value">0</strong>
+                </div>
+            </div>
+        </header>
+
+        <section class="toolbar" aria-label="Kontrol permainan">
+            <div class="stats-pill" title="Gerakan &amp; ubin tertinggi">
+                <span class="stat-item">Gerakan: <strong id="move-count">0</strong></span>
+                <span class="stat-divider">•</span>
+                <span class="stat-item">Max: <strong id="max-tile">2</strong></span>
+            </div>
+
+            <div class="action-buttons">
+                <button id="theme-toggle" class="btn btn-icon" type="button" title="Ganti tema tampilan" aria-label="Ganti tema tampilan">
+                    <span id="theme-icon" aria-hidden="true">☀️</span>
+                </button>
+                <button id="sound-toggle" class="btn btn-icon" type="button" title="Suara aktif/nonaktif" aria-label="Toggle suara" aria-pressed="true">
+                    <span id="sound-icon" aria-hidden="true">🔊</span>
+                </button>
+                <button id="undo-btn" class="btn btn-secondary" type="button" title="Batalkan gerakan terakhir (Z / Backspace)" disabled>
+                    <span aria-hidden="true">↩</span> Undo
+                </button>
+                <button id="restart" class="btn btn-primary" type="button" title="Mulai permainan baru (R)">
+                    New Game
+                </button>
+            </div>
+        </section>
+
+        <section class="board-wrapper" aria-label="Papan permainan 2048">
+            <div class="board-frame">
+                <!-- Lapisan sel kosong statis -->
+                <div class="grid-background" aria-hidden="true">
+                    <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                    <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                    <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                    <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                </div>
+
+                <!-- Lapisan ubin dinamis -->
+                <div id="game-board" class="game-board" role="grid" aria-label="Grid 2048 4x4"></div>
+
+                <!-- Canvas partikel perayaan -->
+                <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+                <!-- Overlay Menang 2048 -->
+                <div id="win-overlay" class="board-overlay win hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+                    <div class="overlay-card">
+                        <div class="overlay-badge">🏆</div>
+                        <h2 id="win-title">KAMU MENANG!</h2>
+                        <p>Luar biasa! Kamu berhasil mencapai ubin <strong>2048</strong>.</p>
+                        <div class="overlay-actions">
+                            <button id="keep-playing" class="btn btn-primary" type="button">Lanjut Main</button>
+                            <button id="win-restart" class="btn btn-secondary" type="button">Main Lagi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overlay Game Over -->
+                <div id="game-over" class="board-overlay gameover hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+                    <div class="overlay-card">
+                        <div class="overlay-badge">💫</div>
+                        <h2 id="gameover-title">GAME OVER!</h2>
+                        <p>Tidak ada langkah tersisa. Skor akhir: <strong id="final-score">0</strong></p>
+                        <div class="overlay-actions">
+                            <button id="gameover-undo" class="btn btn-secondary" type="button">↩ Undo</button>
+                            <button id="play-again" class="btn btn-primary" type="button">Play Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="instructions-bar">
+            <div class="controls-hint">
+                <span class="kbd-group"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span>
+                <span>atau</span>
+                <span class="kbd-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+                <span>atau <strong>Swipe / Drag</strong> untuk menggeser</span>
+            </div>
+            <div class="shortcut-hint">
+                <span><kbd>Z</kbd> Undo</span>
+                <span>•</span>
+                <span><kbd>R</kbd> New Game</span>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
